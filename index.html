@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Gul Magazini</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 10px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #2ea44f;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🌸 Gul Magazini</h2>
+
+<div class="card">
+  <h3>🌹 Atirgul</h3>
+  <p>Narxi: 50 000 so'm</p>
+  <button onclick="order('Atirgul')">Buyurtma berish</button>
+</div>
+
+<div class="card">
+  <h3>🌷 Lola</h3>
+  <p>Narxi: 40 000 so'm</p>
+  <button onclick="order('Lola')">Buyurtma berish</button>
+</div>
+
+<div class="card">
+  <h3>🌼 Romashka</h3>
+  <p>Narxi: 30 000 so'm</p>
+  <button onclick="order('Romashka')">Buyurtma berish</button>
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+
+  function order(name) {
+    tg.sendData("Buyurtma: " + name);
+    tg.close();
+  }
+</script>
+
+</body>
+</html>
